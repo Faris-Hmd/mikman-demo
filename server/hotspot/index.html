@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="pragma" content="no-cache">
+    <meta http-equiv="expires" content="-1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ود الجاك واي فاي</title>
+    $(if logged-in == 'yes')
+    <meta http-equiv="refresh" content="0; url=$(link-status)">
+    <script>location.href = '$(link-status)';</script>
+    $(else)
+    <meta http-equiv="refresh" content="0; url=$(link-login)">
+    <script>location.href = '$(link-login)';</script>
+    $(endif)
+</head>
+<body>
+    $(if logged-in == 'yes')
+    <p>جاري التوجيه إلى <a href="$(link-status)">صفحة حالة الاتصال</a>...</p>
+    $(else)
+    <p>جاري التوجيه إلى <a href="$(link-login)">صفحة تسجيل الدخول</a>...</p>
+    $(endif)
+</body>
+</html>

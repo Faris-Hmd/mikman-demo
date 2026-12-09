@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    $(if refresh-timeout)<meta http-equiv="refresh" content="$(refresh-timeout-secs)">$(endif)
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>حالة الاتصال</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/config.js"></script>
+</head>
+<body>
+    <div class="ie-fixMinHeight">
+        <div class="main">
+            <div class="wrap">
+                <div class="top-bar">
+                    <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" title="تغيير المظهر">
+                        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </button>
+                </div>
+                <div class="uni-logo-box compact">
+                    <img src="img/neelain-logo.png" alt="جامعة النيلين - Al Neelain University" class="uni-logo-img logo-light" />
+                    <img src="img/neelain-logo-dark.png" alt="جامعة النيلين - Al Neelain University" class="uni-logo-img logo-dark" />
+                </div>
+                <div class="status-badge">● متصل بالشبكة</div>
+                <h1>مرحباً، $(username)!</h1>
+                <p class="subtitle">أنت متصل بالإنترنت بنجاح.</p>
+                <form action="$(link-logout)" name="logout">
+                    <table>
+                        <tr><td>عنوان IP</td><td>$(ip)</td></tr>
+                        <tr><td>البيانات المنقولة</td><td>$(bytes-in-nice) / $(bytes-out-nice)</td></tr>
+                        $(if session-time-left)
+                        <tr><td>الوقت المتبقي</td><td>$(session-time-left)</td></tr>
+                        $(else)
+                        <tr><td>مدة الاتصال</td><td>$(uptime)</td></tr>
+                        $(endif)
+                    </table>
+                    $(if login-by-mac != 'yes')
+                    <input type="submit" value="قطع الاتصال" style="background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); margin-top: 10px;" />
+                    $(endif)
+                </form>
+
+                $(if link-redirect)
+                <a href="$(link-redirect)" target="_blank" class="btn-submit" style="display: block; text-align: center; margin-top: 15px; text-decoration: none;">تصفح الإنترنت الآن 🚀</a>
+                $(endif)
+
+                <div class="card-notice" style="margin-top: 15px;">
+                    💡 لمتابعة رصيدك في أي وقت، افتح المتصفح وادخل: <strong>wifi.lan</strong>
+                </div>
+
+                <p class="bt">
+                    <a href="tel:+249966626693" class="dev-link">
+                        <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="opacity: 0.7;"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        <span>تصميم و برمجة : فارس حمد</span>
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

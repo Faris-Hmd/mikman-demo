@@ -1,0 +1,424 @@
+/* ==========================================================================
+   MikMan - Revenue Analytics Page Styles
+   ========================================================================== */
+
+.revenue-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.revenue-header-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  gap: 8px;
+}
+
+.revenue-month-select-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--secondary);
+  border: 1px solid var(--glass-border);
+  padding: 4px 8px;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+
+.revenue-month-select {
+  background: transparent;
+  border: none;
+  color: var(--foreground);
+  font-weight: 700;
+  font-size: var(--font-xs);
+  outline: none;
+  cursor: pointer;
+}
+
+.revenue-quick-filters {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Rule 1: Solid buttons */
+.revenue-filter-btn {
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: none;
+  background: var(--secondary);
+  color: var(--foreground);
+  font-weight: 600;
+  font-size: var(--font-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.revenue-filter-btn:hover {
+  background: var(--slate-btn-bg);
+  color: var(--slate-btn-text);
+}
+
+.revenue-filter-btn.active {
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(var(--primary-rgb), 0.3);
+}
+
+.revenue-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 768px) {
+  .revenue-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+}
+
+/* Chart Styles */
+.revenue-chart-card {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.revenue-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.revenue-chart-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.revenue-chart-title h3 {
+  margin: 0;
+  font-size: var(--font-md);
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.revenue-chart-badge {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  background: var(--secondary);
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  font-weight: 600;
+}
+
+.revenue-chart-layout {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+}
+
+.revenue-chart-yaxis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 140px;
+  padding-top: 12px;
+  font-size: var(--font-3xs);
+  font-weight: 700;
+  color: var(--text-muted);
+  width: 24px;
+  min-width: 24px;
+  flex-shrink: 0;
+  overflow: hidden;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.revenue-chart-yaxis.ltr {
+  text-align: right;
+}
+
+.revenue-chart-yaxis.rtl {
+  text-align: left;
+}
+
+.revenue-chart-area {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.revenue-chart-tooltip {
+  position: absolute;
+  top: -8px;
+  left: var(--tooltip-left, 50%);
+  transform: translateX(-50%);
+  background: rgba(24, 24, 27, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--white);
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: var(--font-xs);
+  font-weight: 700;
+  white-space: nowrap;
+  z-index: 10;
+  pointer-events: none;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  text-align: center;
+}
+
+.revenue-chart-gridlines {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.revenue-chart-gridline {
+  width: 100%;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.revenue-chart-bars {
+  display: flex;
+  align-items: flex-end;
+  height: 140px;
+  width: 100%;
+  padding-top: 12px;
+  border-bottom: 1px solid var(--glass-border);
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.revenue-chart-bar-col {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.revenue-chart-bar-fill {
+  width: 100%;
+  height: var(--bar-height, 0%);
+  border-radius: 3px 3px 0 0;
+  transition: all 0.15s ease;
+}
+
+.revenue-chart-bar-fill.active {
+  background: var(--primary-hover);
+  box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.7);
+}
+
+.revenue-chart-bar-fill.positive {
+  background: var(--primary);
+}
+
+.revenue-chart-bar-fill.zero {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.revenue-chart-xaxis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: var(--font-2xs);
+  color: var(--text-muted);
+  width: 100%;
+  min-width: 0;
+}
+
+.revenue-chart-xlabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Donut & Profile Card */
+.revenue-donut-card {
+  padding: 10px 12px;
+}
+
+.revenue-donut-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: var(--secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  position: relative;
+}
+
+.revenue-donut-box {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.revenue-donut-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.revenue-donut-center {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+  padding: 4px;
+}
+
+.revenue-profile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.revenue-profile-row {
+  border-radius: 8px;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  background: var(--secondary);
+  border: 1px solid var(--glass-border);
+}
+
+.revenue-profile-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.revenue-profile-bar-bg {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.revenue-profile-bar-fill {
+  width: var(--bar-width, 0%);
+  height: 100%;
+  border-radius: 2px;
+  background: var(--bar-bg, var(--primary));
+  transition: width 0.3s ease-out;
+}
+
+.revenue-profile-badge {
+  color: var(--item-color);
+  background: var(--item-bg);
+  border: 1px solid var(--item-border);
+}
+
+.revenue-profile-pct {
+  color: var(--item-color);
+}
+
+.revenue-donut-val {
+  color: var(--item-color, var(--foreground));
+}
+
+/* Segmented mode selector - Solid style buttons */
+.revenue-mode-selector {
+  display: flex;
+  background: var(--secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: 7px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.revenue-mode-btn {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: var(--font-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.revenue-mode-btn.active {
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 700;
+  box-shadow: 0 2px 4px rgba(var(--primary-rgb), 0.3);
+}
+
+.revenue-records-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.revenue-record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  gap: 8px;
+}
+
+.revenue-record-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--primary-bg-subtle);
+  color: var(--primary);
+  border: 1px solid var(--primary-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}

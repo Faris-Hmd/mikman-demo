@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="expires" content="-1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ود الجاك واي فاي - تسجيل الدخول</title>
+    <link rel="stylesheet" href="css/style.css?v=9">
+    <script src="js/config.js"></script>
+    <script src="js/errors.js"></script>
+</head>
+
+<body>
+
+    <form name="sendin" action="#connect" method="post" style="display:none">
+        <input type="hidden" name="username" />
+        <input type="hidden" name="password" />
+        <input type="hidden" name="dst" value="http://google.com" />
+        <input type="hidden" name="popup" value="true" />
+    </form>
+
+    <script src="md5.js"></script>
+    <script>
+        function showFieldError(msg) {
+            var el = document.getElementById('field-error');
+            var inp = document.login.password;
+            el.textContent = msg;
+            el.classList.add('visible');
+            inp.classList.add('invalid');
+            inp.focus();
+        }
+        function clearFieldError() {
+            var el = document.getElementById('field-error');
+            el.classList.remove('visible');
+            document.login.password.classList.remove('invalid');
+        }
+        function doLogin() {
+            var voucher = document.login.password.value.trim();
+            if (!voucher) {
+                showFieldError('الرجاء إدخال رمز الاشتراك');
+                return false;
+            }
+            clearFieldError();
+            document.login.username.value = voucher;
+            document.sendin.username.value = voucher;
+            document.sendin.password.value = hexMD5('1' + voucher + 'abc123xyz');
+            alert('تم محاكاة الاتصال بنجاح بالرمز: ' + voucher);
+            return false;
+        }
+    </script>
+
+    <div class="ie-fixMinHeight">
+        <div class="main">
+            <div class="wrap">
+
+                <!-- Clean Premium WiFi Logo Badge -->
+                <div class="wifi-brand-icon">
+                    <div class="wifi-icon-wrapper">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <h1><span class="brand-name">ود الجاك واي فاي</span></h1>
+                <p class="subtitle">أدخل رمز الاشتراك للاتصال بالشبكة</p>
+
+                <form name="login" action="#connect" method="post" onSubmit="return doLogin()">
+                    <input type="hidden" name="dst" value="http://google.com" />
+                    <input type="hidden" name="popup" value="true" />
+                    <input type="hidden" name="username" value="" />
+
+                    <label>
+                        <div class="input-container">
+                            <input name="password" type="number" inputmode="numeric" pattern="[0-9]*" value="" placeholder="أدخل كرت الشحن" autocomplete="off" autofocus oninput="if(this.value) { var e=document.getElementById('field-error'); if(e) e.classList.remove('visible'); this.classList.remove('invalid'); }" />
+                            <span class="input-icon">
+                                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 4H4C2.89 4 2.01 4.89 2.01 6L2 18C2 19.11 2.89 20 4 20H20C21.11 20 22 19.11 22 18V6C22 4.89 21.11 4 20 4ZM20 18H4V12H20V18ZM20 8H4V6H20V8Z"/>
+                                </svg>
+                            </span>
+                            <button type="button" class="input-clear-btn" aria-label="مسح">✕</button>
+                        </div>
+                        <div id="field-error" class="field-error"></div>
+                    </label>
+
+                    <input type="submit" value="اتصال بالشبكة" />
+
+                    <div class="card-notice">
+                        💡 الرجاء الاحتفاظ بكرت الشحن حتى انتهاء الوقت
+                    </div>
+                </form>
+
+                <p class="bt">
+                    <a href="tel:+249966626693" class="dev-link">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="opacity: 0.75; flex-shrink: 0;">
+                            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                        </svg>
+                        <span>تصميم و برمجة : فارس حمد</span>
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var clearBtn = document.querySelector('.input-clear-btn');
+            var input = document.querySelector('input[name="password"]');
+            if (clearBtn && input) {
+                function updateClear() {
+                    if (input.value && input.value.trim().length > 0) {
+                        clearBtn.classList.add('visible');
+                    } else {
+                        clearBtn.classList.remove('visible');
+                    }
+                }
+                input.addEventListener('input', updateClear);
+                updateClear();
+                clearBtn.addEventListener('click', function() {
+                    input.value = '';
+                    if (typeof clearFieldError === 'function') clearFieldError();
+                    updateClear();
+                    input.focus();
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

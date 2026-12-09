@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="pragma" content="no-cache">
+    <meta http-equiv="expires" content="-1">
+    <title>ود الجاك واي فاي - حالة الاتصال</title>
+    <link rel="stylesheet" href="css/style.css?v=6">
+    <script src="js/config.js"></script>
+    <script>
+        function openLogout() {
+            alert('تم محاكاة قطع الاتصال');
+            return false;
+        }
+    </script>
+</head>
+
+<body>
+    <div class="ie-fixMinHeight">
+        <div class="main">
+            <div class="wrap">
+
+                <!-- Combined Sudan Flag + WiFi Signal Logo Badge -->
+                <div class="sudan-wifi-badge">
+                    <div class="sudan-wifi-wrapper">
+                        <svg viewBox="0 0 24 24" class="wifi-svg-icon" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 3C7.95 3 4.21 4.64 1.41 7.31L3 8.9C5.38 6.63 8.53 5.25 12 5.25C15.47 5.25 18.62 6.63 21 8.9L22.59 7.31C19.79 4.64 16.05 3 12 3ZM12 7.5C9.17 7.5 6.58 8.62 4.64 10.45L6.23 12.04C7.71 10.66 9.75 9.75 12 9.75C14.25 9.75 16.29 10.66 17.77 12.04L19.36 10.45C17.42 8.62 14.83 7.5 12 7.5ZM12 12C10.41 12 8.96 12.63 7.87 13.66L9.46 15.25C10.11 14.63 11 14.25 12 14.25C13 14.25 13.89 14.63 14.54 15.25L16.13 13.66C15.04 12.63 13.59 12 12 12ZM12 16.5C11.17 16.5 10.5 17.17 10.5 18C10.5 18.83 11.17 19.5 12 19.5C12.83 19.5 13.5 18.83 13.5 18C13.5 17.17 12.83 16.5 12 16.5Z"/>
+                        </svg>
+                        <div class="sudan-flag-backdrop">
+                            <div class="stripe red"></div>
+                            <div class="stripe white"></div>
+                            <div class="stripe black"></div>
+                            <div class="triangle-green"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center;">
+                    <div class="status-badge">
+                        <span class="status-badge-dot"></span> متصل بالإنترنت
+                    </div>
+                </div>
+
+                <h1>مرحباً، <span class="brand-name">مستخدم تجريبي</span>!</h1>
+                <p class="subtitle">أنت متصل بالشبكة بنجاح.</p>
+
+                <form action="#logout" name="logout" onSubmit="return openLogout()">
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <div class="stat-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M4 6H20V18H4V6ZM20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM11 12H13V14H11V12ZM11 8H13V10H11V8Z"/></svg>
+                                </div>
+                                <span class="stat-label">عنوان IP</span>
+                            </div>
+                            <span class="stat-value">192.168.88.245</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <div class="stat-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M16 17.01V10H14V17.01H11L15 21L19 17.01H16ZM9 3L5 6.99H8V14H10V6.99H13L9 3Z"/></svg>
+                                </div>
+                                <span class="stat-label">البيانات (تحميل / رفع)</span>
+                            </div>
+                            <span class="stat-value">145.2 MB / 32.8 MB</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-info">
+                                <div class="stat-icon">
+                                    <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12C2 17.52 6.47 22 11.99 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 11.99 2ZM12 20C7.58 20 4 16.42 4 12C4 7.58 7.58 4 12 4C16.42 4 20 7.58 20 12C20 16.42 16.42 20 12 20ZM12.5 7H11V13L16.25 16.15L17 14.92L12.5 12.25V7Z"/></svg>
+                                </div>
+                                <span class="stat-label">وقت الاتصال / المتبقي</span>
+                            </div>
+                            <span class="stat-value">01:45:20 / 03:14:40</span>
+                        </div>
+                    </div>
+
+                    <input type="submit" class="btn-submit btn-disconnect" value="قطع الاتصال" />
+                </form>
+
+                <p class="bt">
+                    <a href="tel:+249966626693" class="dev-link">تصميم و برمجة : فارس حمد</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

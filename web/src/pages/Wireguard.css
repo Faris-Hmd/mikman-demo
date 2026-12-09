@@ -1,0 +1,173 @@
+/* ==========================================================================
+   MikMan - Dedicated WireGuard VPN Page Styles
+   ========================================================================== */
+
+.wg-page-container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.wg-page-card,
+.wg-page-container .settings-card {
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wg-page-container .settings-section-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wg-page-container .settings-section-icon.red {
+  background: var(--danger-bg-subtle);
+  color: var(--danger-text);
+}
+
+.wg-page-container .settings-section-title {
+  margin: 0;
+  font-size: var(--font-lg);
+  font-weight: 800;
+  color: var(--foreground);
+}
+
+.wg-page-container .settings-section-subtitle {
+  margin: 2px 0 0;
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+}
+
+/* ─── Connected Routers VPN Quick Access ─── */
+.wg-routers-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--glass-border, rgba(255, 255, 255, 0.08));
+}
+
+.wg-routers-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--primary-bg-subtle);
+  color: var(--primary-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wg-routers-title {
+  margin: 0;
+  font-size: var(--font-lg);
+  font-weight: 800;
+  color: var(--foreground);
+}
+
+.wg-routers-subtitle {
+  margin: 2px 0 0;
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+}
+
+.wg-routers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wg-router-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--secondary);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.08));
+}
+
+.wg-router-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.wg-router-thumb {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.wg-router-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.wg-router-dot {
+  position: absolute;
+  top: -2px;
+  inset-inline-end: -2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--card-bg);
+}
+
+.wg-router-dot.online {
+  background: var(--success);
+}
+
+.wg-router-dot.offline {
+  background: var(--text-dim);
+}
+
+.wg-router-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wg-router-name {
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 640px) {
+  .wg-page-container {
+    padding: 12px 10px;
+  }
+}

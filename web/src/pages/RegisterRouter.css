@@ -1,0 +1,270 @@
+/* ==========================================================================
+   MikMan - Register Router Page Styles
+   ========================================================================== */
+
+.register-container {
+  padding: 24px 20px;
+  max-width: 680px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.register-card {
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.register-header {
+  margin-bottom: 20px;
+}
+
+.register-title {
+  font-size: var(--font-xl);
+  font-weight: 800;
+  color: var(--foreground);
+  margin: 0 0 4px 0;
+}
+
+.register-subtitle {
+  font-size: var(--font-base);
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.register-section-title {
+  font-size: var(--font-xs);
+  font-weight: 800;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.register-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.register-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.register-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--font-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.register-input,
+.register-select {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--glass-border);
+  background: var(--input-bg);
+  color: var(--foreground);
+  font-size: var(--font-base);
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+}
+
+.register-input:focus,
+.register-select:focus {
+  border-color: var(--primary);
+}
+
+/* ─── Visual Hardware Model Selection Grid ─── */
+.register-field-full {
+  grid-column: 1 / -1;
+}
+
+.register-models-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+  gap: 8px;
+  margin-top: 4px;
+}
+
+@media (max-width: 480px) {
+  .register-models-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+}
+
+.register-model-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--glass-border);
+  background: var(--input-bg, rgba(255, 255, 255, 0.04));
+  color: var(--foreground);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  box-sizing: border-box;
+  text-align: center;
+  min-height: 96px;
+}
+
+:root[data-theme='light'] .register-model-card {
+  background: var(--background);
+  border-color: var(--glass-border);
+}
+
+.register-model-card:hover {
+  border-color: rgba(var(--primary-rgb), 0.5);
+  background: rgba(var(--primary-rgb), 0.05);
+}
+
+.register-model-card.selected {
+  border-color: var(--primary);
+  background: var(--primary-bg-subtle, rgba(29, 78, 216, 0.16));
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.register-model-img-wrapper {
+  width: 68px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.register-model-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.register-model-other-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: rgba(var(--primary-rgb), 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.register-model-label {
+  font-size: var(--font-sm);
+  font-weight: 700;
+  color: var(--foreground);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.register-model-card.selected .register-model-label {
+  color: var(--primary-text);
+  font-weight: 800;
+}
+
+.register-model-check {
+  position: absolute;
+  top: 5px;
+  inset-inline-end: 5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Rule 1: Solid buttons */
+.register-btn-primary {
+  width: 100%;
+  height: 42px;
+  border-radius: 10px;
+  background-color: var(--primary);
+  color: var(--white);
+  border: none;
+  font-size: var(--font-md);
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.15s ease;
+}
+
+.register-btn-primary:hover {
+  background-color: var(--primary-hover);
+  opacity: 0.95;
+}
+
+.register-btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.register-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Script Box */
+.register-script-card {
+  background: var(--card-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.register-script-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+}
+
+.register-script-box {
+  padding: 14px;
+  margin: 0;
+  font-family: monospace;
+  font-size: var(--font-sm);
+  color: var(--foreground);
+  background: rgba(0, 0, 0, 0.3);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.register-loading-screen {
+  text-align: center;
+  padding: 60px 20px;
+}

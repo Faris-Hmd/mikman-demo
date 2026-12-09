@@ -1,0 +1,14 @@
+# Project Rules
+- **NEVER AUTO DEPLOY**: Do not automate deployment. Never execute `deploy.sh` or deployment commands automatically. Always ask the user for explicit confirmation/approval before deploying any changes.
+- **Default Timezone**: The default timezone is `Africa/Khartoum`.
+- **NEVER RUN BROWSER INSPECT**: Never run the browser subagent or any browser tools/inspect tools.
+
+# Environment Context (IMPORTANT)
+- **SERVER RUNS ON VPS ONLY**: The Mk-server Node.js backend runs on a remote VPS (deployed via GitHub Actions on push to `main`). It does NOT and will NEVER run locally. Do not attempt to start the server locally, check local processes, or run `curl` against localhost. All API testing must go through `https://api.mikman.net` or the VPS IP (`2a02-4780-7-43e7--1.sslip.io`).
+- **FRONTEND**: The React frontend (`mikman-app`) is deployed on Vercel. In dev mode it proxies `/api` calls to the VPS via Vite proxy config.
+- **DEPLOYMENT**: Push to `main` branch triggers GitHub Actions workflow `.github/workflows/deploy.yml` which SSHs into the VPS, pulls the repo, runs `npm install --omit=dev`, and restarts via PM2.
+- **CACHE**: In-memory cache (`lib/cache.js`) — TTL=0 means expire=Infinity (never expires). Used for routers, status, profiles, clients.
+- **DATABASE**: Supabase is the source of truth for routers, users, revenue, records. In-memory cache is kept fresh via Supabase Realtime subscriptions + periodic 2-min background refresh (`startRouterRefreshPoller`).
+- **VPN**: WireGuard tunnel (`wg-api` interface, 10.8.0.0/16 subnet, port 13231). Each router gets a /32 VPN IP. Status checks go through the VPN tunnel.
+- **MIKROTIK API**: REST API (`http://<vpn-ip>/rest`) with Basic auth. Timeout: 5s per request, 10s total for status checks.
+- **WG PEER BUG FIX**: New router provisioning now explicitly calls `ensureRemoteTunnels()` after saving because the Supabase Realtime handler skips it when the router is already in cache.

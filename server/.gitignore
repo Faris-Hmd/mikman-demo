@@ -1,0 +1,19 @@
+node_modules/
+
+# WireGuard secrets — never commit these
+wg_private.key
+wg_public.key
+wg-*.conf
+
+# Firebase Admin SDK — NEVER commit this, upload manually to VPS via SCP/SSH
+serviceAccountKey.json
+*-firebase-adminsdk-*.json
+
+# Env / OS
+.env
+.DS_Store
+*.log
+
+# SQLite Database
+*.db
+data/

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تسجيل الدخول</title>
+    <link rel="stylesheet" href="css/style.css?v=3">
+    <script src="js/config.js?v=3"></script>
+    <script src="js/errors.js"></script>
+    <script src="md5.js"></script>
+</head>
+<body>
+    $(if chap-id)
+    <form name="sendin" action="$(link-login-only)" method="post" style="display:none">
+        <input type="hidden" name="username" />
+        <input type="hidden" name="password" />
+        <input type="hidden" name="dst" value="$(link-orig)" />
+        <input type="hidden" name="popup" value="true" />
+    </form>
+    <script>
+        function doLogin() {
+            var voucher = document.login.password.value.trim();
+            if (!voucher) return false;
+            document.login.username.value = voucher;
+            document.sendin.username.value = voucher;
+            document.sendin.password.value = hexMD5('$(chap-id)' + voucher + '$(chap-challenge)');
+            document.sendin.submit();
+            return false;
+        }
+    </script>
+    $(endif)
+    $(if chap-id == "")
+    <script>
+        function doLogin() {
+            var voucher = document.login.password.value.trim();
+            if (!voucher) return false;
+            document.login.username.value = voucher;
+            return true;
+        }
+    </script>
+    $(endif)
+    <div class="ie-fixMinHeight">
+        <div class="main">
+            <div class="wrap">
+                <div class="top-bar">
+                    <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" title="تغيير المظهر">
+                        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </button>
+                </div>
+                <div class="uni-logo-box">
+                    <img src="img/neelain-logo.png" alt="جامعة النيلين - Al Neelain University" class="uni-logo-img logo-light" />
+                    <img src="img/neelain-logo-dark.png" alt="جامعة النيلين - Al Neelain University" class="uni-logo-img logo-dark" />
+                </div>
+                <h1><span class="brand-name">شبكة جامعة النيلين</span></h1>
+                <p class="subtitle">أدخل رمز الاشتراك للاتصال بالشبكة</p>
+                <div id="campus-announcement" class="campus-announcement" style="display:none">
+                    <span class="campus-announcement-badge">📢 إعلان</span>
+                    <div class="campus-ticker-viewport">
+                        <div id="campus-announcement-track" class="campus-ticker-track">
+                            <span id="campus-announcement-text"></span>
+                        </div>
+                    </div>
+                </div>
+                <form name="login" action="$(link-login-only)" method="post" onSubmit="return doLogin()">
+                    <input type="hidden" name="dst" value="$(link-orig)" />
+                    <input type="hidden" name="popup" value="true" />
+                    <input type="hidden" name="username" value="$(username)" />
+                    <div class="input-container">
+                        <input name="password" type="tel" inputmode="numeric" pattern="[0-9]*" value="$(username)" placeholder="أدخل رقم الكرت" autocomplete="off" autofocus />
+                    </div>
+                    <div id="field-error" class="field-error error-msg $(if error)visible$(endif)">$(if error)$(error)$(endif)</div>
+                    <input type="submit" value="اتصال بالشبكة" />
+                    <div class="card-notice">💡 الاحتفاظ بكرت الشحن حتى انتهاء الوقت</div>
+                </form>
+
+                <div class="academic-links">
+                    <div class="academic-links-title">🎓 روابط أكاديمية مجانية (بدون رصيد)</div>
+                    <div class="academic-links-row">
+                        <a href="https://neelain.edu.sd" target="_blank" class="academic-link-pill">موقع الجامعة</a>
+                        <a href="https://elearning.neelain.edu.sd" target="_blank" class="academic-link-pill">التعليم الإلكتروني</a>
+                    </div>
+                </div>
+
+                <p class="bt">
+                    <a href="tel:+249966626693" class="dev-link">
+                        <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" style="opacity: 0.7;"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        <span>تصميم و برمجة : فارس حمد</span>
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

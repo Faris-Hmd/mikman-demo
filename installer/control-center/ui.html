@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MIKMAN Al Neelain — Control Center</title>
+<style>
+  :root {
+    --bg: #111214;
+    --surface: #181a1e;
+    --surface-2: #1f2228;
+    --border: #2a2d35;
+    --border-strong: #373b46;
+    --accent: #b54f26;
+    --accent-hover: #c95b2e;
+    --accent-tint: rgba(181, 79, 38, 0.14);
+    --text: #eceef2;
+    --muted: #8b92a1;
+    --green: #22c55e;
+    --red: #ef4444;
+    --amber: #eab308;
+    --input-bg: #111318;
+    --log-bg: #0d0e11;
+    --btn-hover: #282c34;
+    --btn-hover-border: #464b58;
+    --radius: 8px;
+    color-scheme: dark;
+  }
+
+  [data-theme="light"] {
+    --bg: #f3f4f6;
+    --surface: #ffffff;
+    --surface-2: #f7f8fa;
+    --border: #e2e5eb;
+    --border-strong: #cdd2dc;
+    --accent: #a3431d;
+    --accent-hover: #8a3615;
+    --accent-tint: rgba(163, 67, 29, 0.1);
+    --text: #181a1e;
+    --muted: #5c6370;
+    --input-bg: #ffffff;
+    --log-bg: #f8f9fb;
+    --btn-hover: #eceef2;
+    --btn-hover-border: #bcc3d0;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', 'Ubuntu', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    line-height: 1.45;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  svg.ic {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  /* Top Bar */
+  header {
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .brand img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+  }
+  .brand-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .brand-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--btn-hover);
+    border-color: var(--btn-hover-border);
+  }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+  .btn-ghost {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--muted);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .btn-danger-ghost {
+    background: transparent;
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #f87171;
+  }
+  .btn-danger-ghost:hover:not(:disabled) {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.5);
+  }
+  .btn-sm { height: 27px; padding: 0 9px; font-size: 12px; }
+  .btn-icon { width: 27px; padding: 0; }
+
+  /* Main Grid */
+  main {
+    flex: 1;
+    padding: 16px 20px;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 14px;
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .full-row { grid-column: 1 / -1; }
+
+  /* Panel */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+  }
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .panel-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .panel-body {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Compact Server Bar */
+  .server-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+  .server-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #525866;
+    flex-shrink: 0;
+  }
+  .status-dot.on { background: var(--green); }
+  .status-dot.warn { background: var(--amber); }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .tag-green { color: #4ade80; border-color: rgba(34, 197, 94, 0.25); background: rgba(34, 197, 94, 0.08); }
+  .tag-warn { color: #facc15; border-color: rgba(234, 179, 8, 0.25); background: rgba(234, 179, 8, 0.08); }
+  .tag-accent { color: #f29d76; border-color: rgba(181, 79, 38, 0.38); background: var(--accent-tint); }
+
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+  /* Router Table/Rows */
+  .chr-list {
+    display: flex;
+    flex-direction: column;
+    max-height: 310px;
+    overflow-y: auto;
+  }
+  .chr-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .chr-row:last-child { border-bottom: none; }
+  .chr-row.broadcasting {
+    background: rgba(181, 79, 38, 0.06);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  .chr-main { display: flex; flex-direction: column; gap: 3px; }
+  .chr-top { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; }
+  .chr-meta { font-size: 11.5px; color: var(--muted); font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  /* Right Column Tool Rows */
+  .row-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .row-label { font-weight: 600; font-size: 12.5px; }
+  .row-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  .ap-summary {
+    padding: 10px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ap-summary strong { color: var(--text); font-weight: 600; }
+
+  /* Log Output */
+  .log-box {
+    background: var(--log-bg);
+    padding: 10px 14px;
+    height: 110px;
+    overflow-y: auto;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-size: 11.5px;
+    line-height: 1.55;
+    user-select: text;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  .log-line { color: var(--muted); }
+  .log-line .t { opacity: 0.65; margin-right: 8px; }
+  .log-line.success { color: #16a34a; }
+  .log-line.error { color: #dc2626; }
+  .log-line.warn { color: #ca8a04; }
+  :root:not([data-theme="light"]) .log-line.success { color: #4ade80; }
+  :root:not([data-theme="light"]) .log-line.error { color: #f87171; }
+  :root:not([data-theme="light"]) .log-line.warn { color: #facc15; }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    width: 100%;
+    max-width: 440px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .modal h2 { font-size: 15px; font-weight: 600; }
+  .modal p { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12px; font-weight: 500; color: var(--text); }
+  .field input, .field select {
+    background: var(--input-bg);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+  }
+  .field select {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: 32px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%238b92a1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+  }
+  .field select option { background: var(--surface); color: var(--text); }
+  .field input:focus, .field select:focus { border-color: var(--accent); }
+  .count-picker { display: flex; gap: 6px; }
+  .count-btn {
+    flex: 1;
+    height: 34px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .count-btn.active {
+    background: var(--accent-tint);
+    border-color: var(--accent);
+    color: #f29d76;
+  }
+  .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+  .checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text);
+    background: var(--surface-2);
+    padding: 9px 11px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    display: none;
+    z-index: 200;
+  }
+  .toast.show { display: block; }
+  .empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  /* Responsive for split-screen / presentation small window sizes */
+  @media (max-width: 820px) {
+    main {
+      grid-template-columns: 1fr;
+      padding: 12px 14px;
+      gap: 12px;
+    }
+    header { padding: 0 14px; }
+  }
+  @media (max-width: 560px) {
+    .brand-sub { display: none; }
+    .header-actions .btn-label { display: none; }
+    .panel-head { flex-wrap: wrap; padding: 10px 12px; }
+    .panel-body { padding: 12px; }
+    .server-strip { padding: 10px 12px; }
+    .chr-row {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 10px 12px;
+      gap: 8px;
+    }
+    .chr-row .btn-group { width: 100%; }
+    .modal { max-height: 90vh; overflow-y: auto; padding: 16px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="/neelain-crest.png" alt="Al Neelain University" />
+      <div>
+        <div class="brand-title">MIKMAN Al Neelain</div>
+        <div class="brand-sub">Lab Control Center • QEMU/KVM</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btnTheme" class="btn btn-ghost btn-sm" title="Toggle Light / Dark Mode" onclick="toggleTheme()">
+        <svg id="themeIcon" class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <span id="themeLabel" class="btn-label">Light</span>
+      </button>
+      <button class="btn btn-ghost btn-sm" title="Refresh" onclick="refreshState(true)">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+        <span class="btn-label">Refresh</span>
+      </button>
+      <button class="btn btn-danger-ghost btn-sm" title="Clean Uninstall" onclick="openModal('uninstallModal')">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+        <span class="btn-label">Uninstall</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Compact Server Status Bar -->
+    <section class="panel full-row">
+      <div class="server-strip">
+        <div class="server-left">
+          <span id="serverDot" class="status-dot"></span>
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-weight:600;font-size:13.5px;">MIKMAN Server</span>
+              <span id="serverTag" class="tag">Checking</span>
+            </div>
+            <div id="serverSub" class="row-sub">Port 3001</div>
+          </div>
+        </div>
+        <div class="btn-group">
+          <button id="btnServerStart" class="btn btn-sm" onclick="postAction('/api/server/start', {}, 'Starting MIKMAN server...')">Start</button>
+          <button id="btnServerStop" class="btn btn-sm btn-danger-ghost" onclick="postAction('/api/server/stop', {}, 'Stopping MIKMAN server...')">Stop</button>
+          <button class="btn btn-sm btn-ghost" onclick="postAction('/api/server/restart', {}, 'Restarting MIKMAN server...')">Restart</button>
+          <button id="btnOpenDash" class="btn btn-sm btn-primary" onclick="postAction('/api/server/open', {})">
+            Open Web App
+            <svg class="ic" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHR Router Fleet -->
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-title">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="6" rx="1"/><rect x="2" y="14" width="20" height="6" rx="1"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></svg>
+          CHR Routers
+          <span id="chrCountTag" class="tag">0/0</span>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-sm btn-ghost" onclick="postAction('/api/chrs/start-all', {}, 'Starting all CHRs...')">Start All</button>
+          <button class="btn btn-sm btn-ghost" onclick="postAction('/api/chrs/stop-all', {}, 'Stopping all CHRs...')">Stop All</button>
+          <button class="btn btn-sm btn-primary" onclick="openModal('deployModal')">+ Add CHRs</button>
+        </div>
+      </div>
+      <div id="chrList" class="chr-list">
+        <div class="empty-state">Loading routers…</div>
+      </div>
+    </section>
+
+    <!-- Right Column: Wi-Fi AP + Tools -->
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <!-- Wi-Fi / AP Bridge -->
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+            Hotspot AP Bridge
+          </div>
+          <span id="apTag" class="tag">Inactive</span>
+        </div>
+        <div class="panel-body">
+          <div id="apSummary" class="ap-summary">Checking br0 and hostapd…</div>
+          <div class="btn-group">
+            <button class="btn btn-sm btn-primary" onclick="openApModal()">Configure AP</button>
+            <button id="btnStopAp" class="btn btn-sm btn-danger-ghost" onclick="postAction('/api/ap/configure', {mode:'stop'}, 'Stopping AP bridge...')">Stop AP</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Companion Tools -->
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            Tools
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="row-item">
+            <div>
+              <div class="row-label">MikroTik WinBox 4</div>
+              <div id="winboxSub" class="row-sub">Checking…</div>
+            </div>
+            <div id="winboxActions" class="btn-group"></div>
+          </div>
+          <div class="row-item">
+            <div>
+              <div class="row-label">Virtual Machine Manager</div>
+              <div id="virtSub" class="row-sub">QEMU/KVM GUI</div>
+            </div>
+            <button id="btnVirtMgr" class="btn btn-sm" onclick="postAction('/api/tools/launch-virt-manager', {})">Open</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Output Console -->
+    <section class="panel full-row">
+      <div class="panel-head" style="padding:8px 16px;">
+        <div class="panel-title" style="font-size:12px;color:var(--muted);">
+          <svg class="ic" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          Output
+        </div>
+        <span style="font-size:11px;color:var(--muted);">Live • 3s</span>
+      </div>
+      <div id="logBox" class="log-box"></div>
+    </section>
+  </main>
+
+  <!-- Modal: Deploy CHRs -->
+  <div id="deployModal" class="modal-backdrop">
+    <div class="modal">
+      <h2>Add CHR Routers</h2>
+      <p>Clone from the base CHR image. Each router receives 3 adapters, a unique identity, and a static IP on <code>192.168.56.1/24</code>.</p>
+      <div class="field">
+        <label>Number of routers</label>
+        <div class="count-picker">
+          <button class="count-btn active" onclick="pickCount(1, this)">1</button>
+          <button class="count-btn" onclick="pickCount(2, this)">2</button>
+          <button class="count-btn" onclick="pickCount(3, this)">3</button>
+          <button class="count-btn" onclick="pickCount(5, this)">5</button>
+        </div>
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="autoRegisterDb" />
+        <span>Auto-add to MIKMAN Dashboard (leave unchecked to provision manually in MIKMAN)</span>
+      </label>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('deployModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="submitDeploy()">Deploy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Configure Wi-Fi / AP -->
+  <div id="apModal" class="modal-backdrop">
+    <div class="modal">
+      <h2>Configure Hotspot AP</h2>
+      <p>Bind a USB Wi-Fi dongle or external Ethernet AP port to <code>br0</code> and attach one router to broadcast the portal.</p>
+      <div class="field">
+        <label>Connection Type</label>
+        <select id="apMode" onchange="renderInterfaceOptions()">
+          <option value="wifi">USB Wi-Fi Dongle (hostapd)</option>
+          <option value="ethernet">External Ethernet AP (bridge port)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Network Interface</label>
+        <select id="apIface"></select>
+      </div>
+      <div class="field">
+        <label>Broadcasting Router</label>
+        <select id="apVm" onchange="syncSsidToSelectedVm()"></select>
+      </div>
+      <div class="field" id="ssidField">
+        <label>Wi-Fi SSID</label>
+        <input id="apSsid" type="text" value="Neelain-WiFi" maxlength="32" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('apModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="submitAp()">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Clean Uninstall -->
+  <div id="uninstallModal" class="modal-backdrop">
+    <div class="modal">
+      <h2 style="color:#f87171;">Clean Uninstall</h2>
+      <p>Removes all MIKMAN CHR VMs, virtual networks, <code>hostapd</code> config, <code>/opt/mikman-al-neelain</code>, and desktop shortcuts.</p>
+      <label class="checkbox-row">
+        <input type="checkbox" id="purgePkgs" />
+        <span>Also remove QEMU/KVM and virt-manager packages</span>
+      </label>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('uninstallModal')">Cancel</button>
+        <button class="btn btn-danger-ghost" onclick="submitUninstall()">Uninstall</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Delete CHR -->
+  <div id="deleteModal" class="modal-backdrop">
+    <div class="modal">
+      <h2 style="color:#f87171;">Delete Router VM</h2>
+      <p>Permanently stop and delete <strong id="deleteVmLabel"></strong> and its virtual disk image?</p>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeModal('deleteModal')">Cancel</button>
+        <button class="btn btn-danger-ghost" onclick="confirmDeleteVm()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+<script>
+  let currentState = null;
+  let detectedIfaces = { wifi: [], ethernet: [] };
+  let deployCount = 1;
+
+  function applyTheme(theme) {
+    const isLight = theme === 'light';
+    if (isLight) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    const lbl = document.getElementById('themeLabel');
+    const ic = document.getElementById('themeIcon');
+    if (lbl) lbl.textContent = isLight ? 'Dark' : 'Light';
+    if (ic) {
+      ic.innerHTML = isLight
+        ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+        : '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+    }
+    try { localStorage.setItem('mikman_cc_theme', theme); } catch (e) {}
+  }
+
+  function toggleTheme() {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    applyTheme(isLight ? 'dark' : 'light');
+  }
+
+  applyTheme((() => { try { return localStorage.getItem('mikman_cc_theme') || 'dark'; } catch (e) { return 'dark'; } })());
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function pickCount(n, el) {
+    deployCount = n;
+    document.querySelectorAll('.count-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  async function postAction(url, body = {}, pendingMsg = '') {
+    if (pendingMsg) showToast(pendingMsg);
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (data.msg) showToast(data.msg);
+      await refreshState();
+      return data;
+    } catch (e) {
+      showToast(`Error: ${e.message}`);
+    }
+  }
+
+  async function submitDeploy() {
+    const autoRegister = document.getElementById('autoRegisterDb').checked;
+    closeModal('deployModal');
+    await postAction('/api/chrs/deploy', { count: deployCount, autoRegister }, `Deploying ${deployCount} router(s)...`);
+  }
+
+  function formatShortSsid(label) {
+    const clean = (label || 'CHR').replace(/^Neelain-CHR-/i, '').replace(/^Neelain-/i, '').trim();
+    return `Neelain-${clean || 'WiFi'}`.slice(0, 32);
+  }
+
+  function syncSsidToSelectedVm() {
+    const vmName = document.getElementById('apVm').value;
+    const vms = currentState?.chrs?.vms || [];
+    const found = vms.find(v => v.name === vmName);
+    document.getElementById('apSsid').value = formatShortSsid(found?.identity || vmName);
+  }
+
+  async function openApModal() {
+    openModal('apModal');
+    const res = await fetch('/api/interfaces');
+    detectedIfaces = await res.json();
+    const vmSel = document.getElementById('apVm');
+    const vms = currentState?.chrs?.vms || [];
+    vmSel.innerHTML = vms.length
+      ? vms.map(v => `<option value="${v.name}" ${v.broadcasting ? 'selected' : ''}>${v.identity || v.name} (${v.ip || 'no IP'})</option>`).join('')
+      : '<option value="Neelain-CHR-Main">Neelain-CHR-Main</option>';
+    syncSsidToSelectedVm();
+    renderInterfaceOptions();
+  }
+
+  function renderInterfaceOptions() {
+    const mode = document.getElementById('apMode').value;
+    document.getElementById('ssidField').style.display = mode === 'wifi' ? 'flex' : 'none';
+    const sel = document.getElementById('apIface');
+    if (mode === 'wifi') {
+      sel.innerHTML = detectedIfaces.wifi.length
+        ? detectedIfaces.wifi.map(w => `<option value="${w.name}">${w.name}${w.apSupported ? ' (AP supported)' : ' (no AP mode)'}</option>`).join('')
+        : '<option value="">No Wi-Fi adapter detected</option>';
+    } else {
+      sel.innerHTML = detectedIfaces.ethernet.length
+        ? detectedIfaces.ethernet.map(e => `<option value="${e.name}">${e.name} (${e.state})</option>`).join('')
+        : '<option value="">No Ethernet port detected</option>';
+    }
+  }
+
+  async function submitAp() {
+    const mode = document.getElementById('apMode').value;
+    const iface = document.getElementById('apIface').value;
+    const ssid = document.getElementById('apSsid').value;
+    const vmName = document.getElementById('apVm').value;
+    if (!iface) { showToast('Select a network interface first.'); return; }
+    closeModal('apModal');
+    await postAction('/api/ap/configure', { mode, iface, ssid, vmName }, 'Configuring Hotspot bridge...');
+  }
+
+  async function submitUninstall() {
+    const removePackages = document.getElementById('purgePkgs').checked;
+    closeModal('uninstallModal');
+    await postAction('/api/uninstall', { removePackages }, 'Uninstalling...');
+  }
+
+  let pendingDeleteVm = '';
+  function deleteVm(name) {
+    pendingDeleteVm = name;
+    document.getElementById('deleteVmLabel').textContent = name;
+    openModal('deleteModal');
+  }
+  async function confirmDeleteVm() {
+    const name = pendingDeleteVm;
+    closeModal('deleteModal');
+    if (name) await postAction('/api/chrs/delete', { name }, `Deleting ${name}...`);
+  }
+
+  function renderState(s) {
+    currentState = s;
+
+    // Server
+    const srvDot = document.getElementById('serverDot');
+    const srvTag = document.getElementById('serverTag');
+    const srvSub = document.getElementById('serverSub');
+    if (s.server.running) {
+      srvDot.className = 'status-dot on';
+      srvTag.className = 'tag tag-green';
+      srvTag.textContent = 'Running';
+      srvSub.textContent = `http://localhost:${s.server.port} • PID ${s.server.pids.join(', ') || 'active'}`;
+    } else {
+      srvDot.className = 'status-dot';
+      srvTag.className = 'tag';
+      srvTag.textContent = 'Stopped';
+      srvSub.textContent = s.server.installed ? 'Port 3001 • ready' : 'Server not built';
+    }
+    document.getElementById('btnServerStart').disabled = s.server.running;
+    document.getElementById('btnServerStop').disabled = !s.server.running;
+
+    // CHRs
+    const vms = s.chrs.vms || [];
+    const runningCount = vms.filter(v => v.running).length;
+    document.getElementById('chrCountTag').textContent = `${runningCount}/${vms.length}`;
+    const listEl = document.getElementById('chrList');
+    if (!s.chrs.libvirtAvailable) {
+      listEl.innerHTML = `<div class="empty-state">${s.chrs.error}</div>`;
+    } else if (!vms.length) {
+      listEl.innerHTML = `<div class="empty-state">No routers deployed. Click <b>+ Add CHRs</b> to create one.</div>`;
+    } else {
+      listEl.innerHTML = vms.map(v => {
+        const displayName = v.identity || v.name;
+        const dotCls = v.running ? (v.reachable ? 'on' : 'warn') : '';
+        return `
+        <div class="chr-row ${v.broadcasting ? 'broadcasting' : ''}">
+          <div class="chr-main">
+            <div class="chr-top">
+              <span class="status-dot ${dotCls}"></span>
+              <span>${displayName}</span>
+              ${v.running && !v.reachable ? '<span class="tag tag-warn">Needs IP</span>' : ''}
+              ${v.broadcasting ? '<span class="tag tag-accent">Broadcasting</span>' : ''}
+            </div>
+            <div class="chr-meta">${v.ip || 'No IP'}</div>
+          </div>
+          <div class="btn-group">
+            ${v.running && !v.reachable && v.ip
+              ? `<button class="btn btn-sm btn-primary" onclick="postAction('/api/chrs/provision', {name:'${v.name}', ip:'${v.ip}'}, 'Provisioning ${v.name}...')">Set IP/ID</button>`
+              : ''
+            }
+            ${v.running
+              ? `<button class="btn btn-sm btn-danger-ghost" onclick="postAction('/api/chrs/stop', {name:'${v.name}'})">Stop</button>`
+              : `<button class="btn btn-sm" onclick="postAction('/api/chrs/start', {name:'${v.name}'})">Start</button>`
+            }
+            ${v.running && v.ip && s.tools.winboxInstalled
+              ? `<button class="btn btn-sm btn-ghost" onclick="postAction('/api/tools/launch-winbox', {ip:'${v.ip}'})">WinBox</button>`
+              : ''
+            }
+            <button class="btn btn-sm btn-ghost btn-icon" title="Delete VM" onclick="deleteVm('${v.name}')">×</button>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    // AP Bridge
+    const apTag = document.getElementById('apTag');
+    const apSum = document.getElementById('apSummary');
+    const broadcasters = vms.filter(v => v.broadcasting && v.running);
+    const activeRouter = broadcasters.length
+      ? broadcasters.map(v => `${v.identity || v.name} (${v.ip || 'no IP'})`).join(', ')
+      : 'None';
+    if (s.ap.br0Up && (s.ap.hostapdRunning || s.ap.bridgeMembers.length)) {
+      apTag.className = 'tag tag-green';
+      apTag.textContent = 'Active';
+      apSum.innerHTML = s.ap.hostapdRunning
+        ? `<div>SSID: <strong>${s.ap.ssid}</strong> (${s.ap.wifiInterface || 'Wi-Fi'})</div><div>Router: <strong>${activeRouter}</strong></div>`
+        : `<div>Bridge: <strong>br0</strong> (${s.ap.bridgeMembers.join(', ')})</div><div>Router: <strong>${activeRouter}</strong></div>`;
+    } else {
+      apTag.className = 'tag';
+      apTag.textContent = 'Inactive';
+      apSum.innerHTML = `<div>No Wi-Fi dongle or AP attached.</div><div>Routers remain ready on <code>mikman-ap</code>.</div>`;
+    }
+    document.getElementById('btnStopAp').disabled = !s.ap.br0Up && !s.ap.hostapdRunning;
+
+    // Tools
+    const wbSub = document.getElementById('winboxSub');
+    const wbAct = document.getElementById('winboxActions');
+    if (s.tools.winboxInstalled) {
+      wbSub.textContent = s.tools.winboxPath;
+      wbAct.innerHTML = `<button class="btn btn-sm" onclick="postAction('/api/tools/launch-winbox', {})">Open</button>`;
+    } else {
+      wbSub.textContent = 'Not installed';
+      wbAct.innerHTML = `<button class="btn btn-sm btn-primary" onclick="postAction('/api/tools/install-winbox', {}, 'Downloading WinBox 4...')">Install</button>`;
+    }
+    document.getElementById('btnVirtMgr').disabled = !s.tools.virtManager;
+    document.getElementById('virtSub').textContent = s.tools.virtManager ? 'virt-manager' : 'Not installed';
+
+    // Logs
+    const logBox = document.getElementById('logBox');
+    logBox.innerHTML = (s.logs || []).map(l =>
+      `<div class="log-line ${l.level}"><span class="t">${l.time}</span>${l.msg}</div>`
+    ).join('');
+    logBox.scrollTop = logBox.scrollHeight;
+  }
+
+  async function refreshState(manual = false) {
+    try {
+      const res = await fetch('/api/state');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      renderState(data);
+      if (manual) showToast('Refreshed');
+    } catch (e) {
+      const listEl = document.getElementById('chrList');
+      if (listEl && listEl.textContent.includes('Loading')) {
+        listEl.innerHTML = `<div class="empty-state">Error loading state: ${e.message}</div>`;
+      }
+    }
+  }
+
+  refreshState();
+  setInterval(refreshState, 3000);
+</script>
+</body>
+</html>

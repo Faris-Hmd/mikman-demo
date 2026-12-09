@@ -1,0 +1,12 @@
+services:
+  mikman-demo:
+    build: .
+    container_name: mikman-al-neelain-demo
+    network_mode: host
+    environment:
+      - PORT=3001
+      - DEMO_USERNAME=admin
+      - DEMO_PASSWORD=admin
+    volumes:
+      - ./server/data:/app/server/data
+    restart: unless-stopped

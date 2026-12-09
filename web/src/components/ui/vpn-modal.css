@@ -1,0 +1,386 @@
+/* ==========================================================================
+   MikMan - WireGuard VPN Settings Section Styles
+   ========================================================================== */
+
+.wg-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--glass-border, rgba(255, 255, 255, 0.08));
+}
+
+.wg-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.wg-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.wg-header-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: var(--font-xs);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ─── Client Slot Switcher ─── */
+.wg-slot-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.wg-slot-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-radius: 9px;
+  background-color: var(--slate-btn-bg);
+  color: var(--slate-btn-text);
+  border: none;
+  font-size: var(--font-sm);
+  font-weight: 800;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.wg-slot-btn:hover {
+  opacity: 0.92;
+}
+
+.wg-slot-btn.active-pc {
+  background-color: var(--primary);
+  color: var(--white);
+  opacity: 1;
+}
+
+.wg-slot-btn.active-phone {
+  background-color: var(--success);
+  color: var(--white);
+  opacity: 1;
+}
+
+/* ─── Loading State ─── */
+.wg-loading-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 16px;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+}
+
+/* ─── Device Name Bar ─── */
+.wg-device-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wg-device-input-group {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 0 10px;
+  height: 38px;
+  box-sizing: border-box;
+}
+
+.wg-device-input-group:focus-within {
+  border-color: var(--primary);
+}
+
+.wg-device-label {
+  font-size: var(--font-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wg-device-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: var(--foreground);
+  font-size: var(--font-sm);
+  font-weight: 700;
+  outline: none;
+  height: 100%;
+}
+
+.wg-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: var(--font-xs);
+  font-weight: 800;
+}
+
+/* ─── Unregistered State ─── */
+.wg-unregistered-panel {
+  background: var(--secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.wg-unregistered-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.wg-unregistered-title {
+  font-size: var(--font-sm);
+  font-weight: 800;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.wg-unregistered-desc {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* ─── Status & Router IP Row ─── */
+.wg-status-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wg-stat-cell {
+  background: var(--secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: 9px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.wg-info-label {
+  font-size: var(--font-2xs);
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.wg-info-value {
+  font-size: var(--font-sm);
+  font-weight: 800;
+  color: var(--foreground);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.wg-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.wg-status-dot.online {
+  background: var(--success);
+}
+
+.wg-status-dot.offline {
+  background: var(--danger);
+}
+
+.wg-status-text.online {
+  color: var(--success-text);
+}
+
+.wg-status-text.offline {
+  color: var(--danger-text);
+}
+
+/* ─── Router VPN IP Bar ─── */
+.wg-router-ip-bar {
+  background: var(--secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: 9px;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wg-router-ip-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wg-info-mono {
+  font-family: var(--font-family-mono, monospace);
+  font-size: var(--font-sm);
+  font-weight: 800;
+  color: var(--primary-text);
+}
+
+.wg-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wg-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: var(--font-2xs);
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.1;
+}
+
+/* ─── QR + Actions Layout ─── */
+.wg-config-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wg-config-layout.has-qr {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .wg-config-layout.has-qr {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wg-qr-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.wg-qr-box {
+  background: var(--white);
+  padding: 10px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.wg-qr-img {
+  width: 152px;
+  height: 152px;
+  display: block;
+  image-rendering: crisp-edges;
+}
+
+.wg-qr-placeholder {
+  width: 152px;
+  height: 152px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: var(--font-xs);
+}
+
+.wg-qr-caption {
+  font-size: var(--font-2xs);
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.35;
+}
+
+/* ─── Primary Actions ─── */
+.wg-primary-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.wg-primary-actions.single {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 480px) {
+  .wg-primary-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wg-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: var(--font-xs);
+  font-weight: 800;
+}
+
+.wg-error-text {
+  margin: 0;
+  font-size: var(--font-xs);
+  font-weight: 700;
+  color: var(--danger-text);
+}

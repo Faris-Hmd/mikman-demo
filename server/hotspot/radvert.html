@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />   
+    <meta http-equiv="refresh" content="2; url=$(link-orig)">
+    <meta http-equiv="pragma" content="no-cache">
+    <meta http-equiv="expires" content="-1">
+    <title>ود الجاك واي فاي - إعلان</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <script src="js/config.js"></script>
+    <script>
+        var popup = '';
+        function openOrig() {
+            if (window.focus) popup.focus();
+            location.href = unescape('$(link-orig-esc)');
+        }
+        function openAd() {
+            location.href = unescape('$(link-redirect-esc)');
+        }
+        function openAdvert() {
+            if (window.name != 'hotspot_advert') {
+                popup = open('$(link-redirect)', 'hotspot_advert', '');
+                setTimeout("openOrig()", 1000);
+                return;
+            }
+            setTimeout("openAd()", 1000);
+        }
+    </script>
+</head>
+
+<body onLoad="openAdvert()">
+    <div class="nile-glow"></div>
+    <div class="ie-fixMinHeight">
+        <div class="main">
+            <div class="wrap">
+
+                <h1>صفحة الإعلان</h1>
+                <p class="info">إذا لم يحدث شيء، يرجى فتح <a href="$(link-redirect)" target="hotspot_advert">الإعلان</a> يدوياً.</p>
+
+                <p class="bt">
+                    <a href="tel:+249966626693" class="dev-link">تصميم و برمجة : فارس حمد</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

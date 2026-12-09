@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/neelain-crest.png" />
+    <link rel="apple-touch-icon" href="/neelain-crest.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MIKMAN" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="description" content="MikroTik Hotspot Voucher Management System" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Nunito:ital,wght@0,300..1000;1,300..1000&display=swap" rel="stylesheet" />
+    <title>MIKMAN Al Neelain</title>
+    <style>
+      #app-loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #141414; z-index: 9999; font-family: 'Cairo', system-ui, sans-serif; }
+      #app-loading .icon { width: 48px; height: 48px; border-radius: 12px; background: #2563eb; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(37, 99, 235, 0.45); }
+      #app-loading .icon svg { width: 26px; height: 26px; fill: #ffffff; stroke: #ffffff; stroke-width: 1.2; }
+      #app-loading h1 { font-size: 20px; font-weight: 850; color: #ececec; margin: 0; letter-spacing: -0.5px; }
+      #app-loading p { font-size: 11px; color: #8e9196; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin: 0; }
+      #app-loading .dots { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
+      #app-loading .dots div { width: 8px; height: 8px; border-radius: 50%; background: #b54f26; opacity: 0.4; animation: jump 1.2s ease-in-out infinite; }
+      #app-loading .dots div:nth-child(1) { animation-delay: 0s; }
+      #app-loading .dots div:nth-child(2) { animation-delay: 0.15s; }
+      #app-loading .dots div:nth-child(3) { animation-delay: 0.30s; }
+      @keyframes jump { 0%, 100% { transform: translateY(0); opacity: 0.4; } 50% { transform: translateY(-10px); opacity: 1; } }
+    </style>
+  </head>
+  <body>
+    <div id="app-loading">
+      <img src="/neelain-logo-dark.png" alt="Al Neelain University" style="height:54px;width:auto;display:block;" />
+      <div style="display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:4px">
+        <h1>MIKMAN Al Neelain</h1>
+        <p>University Demo System</p>
+      </div>
+      <div class="dots"><div></div><div></div><div></div></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

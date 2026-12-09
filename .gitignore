@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs (rebuilt or packaged in GitHub Releases)
+server/dist/
+server/public/
+web/dist/
+
+# Local databases & runtime files
+server/data/*.db
+server/data/*.db-*
+*.log
+*.pid
+.env
+
+# VM images & installer binaries (hosted in GitHub Releases)
+qemu-vms/
+*.qcow2
+*.vdi
+*.vmdk
+*.ova
+*.run
+installer/s.run
+
+# Python & OS
+__pycache__/
+**/__pycache__/
+*.pyc
+.DS_Store
+
+# Leftover production deploy configs
+server/.github/
+server/deployment-info.json
