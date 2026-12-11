@@ -801,6 +801,44 @@ fi
     detail = (err or out or "Failed to configure AP.").splitlines()[-1]
     return {"ok": False, "msg": detail}
 
+APP_VERSION = "v1.0"
+GITHUB_REPO = "Faris-Hmd/mikman-demo"
+
+def check_for_update() -> dict:
+    try:
+        req = urllib.request.Request(
+            f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest",
+            headers={"User-Agent": "mikman-control-center"},
+        )
+        with urllib.request.urlopen(req, timeout=8) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        latest = (data.get("tag_name") or "").strip()
+        return {
+            "ok": True,
+            "current": APP_VERSION,
+            "latest": latest or APP_VERSION,
+            "updateAvailable": bool(latest and latest != APP_VERSION),
+            "url": data.get("html_url", f"https://github.com/{GITHUB_REPO}/releases/latest"),
+        }
+    except Exception as e:
+        return {"ok": False, "current": APP_VERSION, "latest": "", "updateAvailable": False, "msg": str(e)}
+
+def run_self_update() -> dict:
+    url = f"https://github.com/{GITHUB_REPO}/releases/latest/download/MIKMAN-Al-Neelain-Ubuntu-Setup.run"
+    script = f"""
+echo "Downloading latest release from {url}..."
+curl -fL "{url}" -o /tmp/mikman-update.run
+chmod +x /tmp/mikman-update.run
+bash /tmp/mikman-update.run
+rm -f /tmp/mikman-update.run
+echo "Update complete! Reopen MIKMAN Control Center to use the latest version."
+"""
+    rc, _, err = run_privileged_script(script, title="Update MIKMAN Al Neelain")
+    if rc == 0:
+        add_log("Updated to latest release! Close and reopen Control Center.", "success")
+        return {"ok": True, "msg": "Updated to latest release!"}
+    return {"ok": False, "msg": err or "Update failed."}
+
 def install_winbox() -> dict:
     try:
         add_log("Checking latest official MikroTik WinBox 4 Linux release...")
@@ -883,6 +921,8 @@ class ControlHandler(BaseHTTPRequestHandler):
             })
         elif self.path == "/api/interfaces":
             self.send_json(detect_host_interfaces())
+        elif self.path == "/api/update/check":
+            self.send_json(check_for_update())
         else:
             self.send_error(404)
 
@@ -986,6 +1026,8 @@ echo "Deleted VM {n}"
             )
         elif self.path == "/api/tools/install-winbox":
             run_async(install_winbox, started_msg="Downloading WinBox 4 Linux...")
+        elif self.path == "/api/update/run":
+            run_async(run_self_update, started_msg="Downloading & installing latest update — watch Output log...")
         elif self.path == "/api/tools/launch-winbox":
             wb = find_winbox_bin()
             if not wb:

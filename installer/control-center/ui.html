@@ -451,6 +451,10 @@
         <svg class="ic" viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
         <span class="btn-label">Stop Lab</span>
       </button>
+      <button class="btn btn-ghost btn-sm" title="Check for Updates from GitHub Releases" onclick="checkUpdate()">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span class="btn-label">Update</span>
+      </button>
       <button id="btnTheme" class="btn btn-ghost btn-sm" title="Toggle Light / Dark Mode" onclick="toggleTheme()">
         <svg id="themeIcon" class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         <span id="themeLabel" class="btn-label">Light</span>
@@ -899,6 +903,23 @@
       `<div class="log-line ${l.level}"><span class="t">${l.time}</span>${l.msg}</div>`
     ).join('');
     logBox.scrollTop = logBox.scrollHeight;
+  }
+
+  async function checkUpdate() {
+    showToast('Checking GitHub Releases...');
+    try {
+      const res = await fetch('/api/update/check');
+      const d = await res.json();
+      if (!d.ok) { showToast(`Update check failed: ${d.msg || 'offline'}`); return; }
+      if (d.updateAvailable) {
+        showToast(`New version ${d.latest} found! Installing...`);
+        await postAction('/api/update/run', {}, `Updating to ${d.latest}...`);
+      } else {
+        showToast(`Up to date (${d.current}). Re-run get.sh anytime to reinstall.`);
+      }
+    } catch (e) {
+      showToast(`Update check error: ${e.message}`);
+    }
   }
 
   async function refreshState(manual = false) {

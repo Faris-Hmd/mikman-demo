@@ -4,15 +4,15 @@ A completely self-contained, local graduation-project edition of **MIKMAN** bran
 
 ---
 
-## One-Command Ubuntu Install
+## One-Command Install & Update (Ubuntu)
 
-Run on any fresh Ubuntu Desktop (22.04 / 24.04 / 26.04):
+Run on any Ubuntu Desktop (22.04 / 24.04 / 26.04) — **also re-run anytime to update to the latest version**:
 
 ```bash
-curl -fLO https://github.com/Faris-Hmd/mikman-demo/releases/download/v1.0/MIKMAN-Al-Neelain-Ubuntu-Setup.run \
-  && chmod +x MIKMAN-Al-Neelain-Ubuntu-Setup.run \
-  && ./MIKMAN-Al-Neelain-Ubuntu-Setup.run
+curl -fsSL https://raw.githubusercontent.com/Faris-Hmd/mikman-demo/main/get.sh | bash
 ```
+
+*(Prefer a manual download? Grab the latest installer directly from [GitHub Releases](https://github.com/Faris-Hmd/mikman-demo/releases/latest).)*
 
 The installer automatically sets up:
 - **QEMU/KVM + `libvirt` + `virt-manager`** (uses Ubuntu's signed kernel KVM — zero reboot even with Secure Boot enabled)
