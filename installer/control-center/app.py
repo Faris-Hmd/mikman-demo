@@ -801,7 +801,7 @@ fi
     detail = (err or out or "Failed to configure AP.").splitlines()[-1]
     return {"ok": False, "msg": detail}
 
-APP_VERSION = "v1.0"
+APP_VERSION = "v1.1"
 GITHUB_REPO = "Faris-Hmd/mikman-demo"
 
 def check_for_update() -> dict:
@@ -913,6 +913,7 @@ class ControlHandler(BaseHTTPRequestHandler):
             with LOGS_LOCK:
                 logs_copy = list(LOGS[-60:])
             self.send_json({
+                "version": APP_VERSION,
                 "server": get_server_state(),
                 "chrs": get_chrs_state(),
                 "ap": get_ap_state(),
