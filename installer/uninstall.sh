@@ -64,6 +64,9 @@ echo "[5/7] Removing passwordless sudo, polkit rules & libvirt socket tweaks..."
 rm -f /usr/local/bin/mikman-priv-run
 rm -f /etc/sudoers.d/mikman-control-center
 rm -f /etc/polkit-1/rules.d/50-mikman-libvirt.rules
+systemctl disable mikman-shutdown-cleanup.service 2>/dev/null || true
+rm -f /etc/systemd/system/mikman-shutdown-cleanup.service
+systemctl daemon-reload 2>/dev/null || true
 if [ -f /etc/libvirt/libvirtd.conf ]; then
   sed -i '/^unix_sock_rw_perms = "0777"/d' /etc/libvirt/libvirtd.conf
 fi

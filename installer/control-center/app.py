@@ -667,6 +667,11 @@ def configure_ap(mode: str, iface: str, ssid: str, vm_name: str) -> dict:
     if mode == "stop":
         script = f"""
 pkill -x hostapd 2>/dev/null || true
+sleep 0.5
+WIFI_IF=""
+if [ -f /etc/hostapd/chr-hotspot.conf ]; then
+  WIFI_IF=$(awk -F= '/^interface=/ {{print $2; exit}}' /etc/hostapd/chr-hotspot.conf 2>/dev/null || true)
+fi
 for vm in $(virsh list --name | grep -v '^$'); do
   VNET_AP=$(virsh domiflist "$vm" | awk 'NR>2 && $1!="" && $3!="mikman-mgmt" && $3!="default" {{print $1; exit}}')
   MAC_AP=$(virsh domiflist "$vm" | awk 'NR>2 && $1!="" && $3!="mikman-mgmt" && $3!="default" {{print $5; exit}}')
@@ -681,10 +686,18 @@ for vm in $(virsh list --name | grep -v '^$'); do
 done
 ip link set br0 down 2>/dev/null || true
 ip link delete br0 type bridge 2>/dev/null || true
+if [ -n "$WIFI_IF" ] && ip link show "$WIFI_IF" >/dev/null 2>&1; then
+  ip link set "$WIFI_IF" nomaster 2>/dev/null || true
+  ip link set "$WIFI_IF" down 2>/dev/null || true
+  iw dev "$WIFI_IF" set type managed 2>/dev/null || true
+  ip link set "$WIFI_IF" up 2>/dev/null || true
+  nmcli dev set "$WIFI_IF" managed yes 2>/dev/null || true
+  echo "Restored Wi-Fi adapter $WIFI_IF to NetworkManager."
+fi
 echo "AP bridge stopped and CHRs moved back to mikman-ap."
 """
         rc, _, err = run_privileged_script(script, title="Stop Wi-Fi / AP Bridge")
-        return {"ok": rc == 0, "msg": "Wi-Fi / AP bridge stopped." if rc == 0 else err}
+        return {"ok": rc == 0, "msg": "AP bridge stopped & Wi-Fi dongle restored." if rc == 0 else err}
 
     if not iface:
         return {"ok": False, "msg": "Please select a Wi-Fi or Ethernet interface."}
@@ -904,6 +917,17 @@ class ControlHandler(BaseHTTPRequestHandler):
         elif self.path == "/api/server/open":
             subprocess.Popen(["xdg-open", "http://localhost:3001"], start_new_session=True)
             self.send_json({"ok": True})
+        elif self.path == "/api/lab/stop-all":
+            def do_stop_lab():
+                stop_mikman_server()
+                configure_ap("stop", "", "", "")
+                vms = get_chrs_state().get("vms", [])
+                running = [v["name"] for v in vms if v["running"]]
+                if running:
+                    script = "\n".join(f"virsh destroy {n} 2>/dev/null || true" for n in running)
+                    run_privileged_script(script, title="Stop all CHRs")
+                add_log("Lab cleanly stopped (server, CHRs, AP bridge & Wi-Fi dongle restored).", "success")
+            run_async(do_stop_lab, started_msg="Stopping server, CHRs & restoring Wi-Fi dongle...")
         elif self.path == "/api/chrs/start":
             name = body.get("name", "")
             def do_start(n):

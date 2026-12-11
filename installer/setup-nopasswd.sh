@@ -59,4 +59,27 @@ EOF
 chmod 440 /etc/sudoers.d/mikman-control-center
 visudo -cf /etc/sudoers.d/mikman-control-center
 
+# 4. Prevent libvirt-guests from hanging Ubuntu shutdown for 120s on CHR VMs
+if [ -f /etc/default/libvirt-guests ]; then
+  sed -i '/^ON_BOOT=/d; /^SHUTDOWN_TIMEOUT=/d' /etc/default/libvirt-guests
+  printf '\nON_BOOT=ignore\nSHUTDOWN_TIMEOUT=3\n' >> /etc/default/libvirt-guests
+fi
+
+# 5. Cleanly stop hostapd, br0, and MIKMAN CHRs on system shutdown/reboot
+cat <<'EOF' > /etc/systemd/system/mikman-shutdown-cleanup.service
+[Unit]
+Description=MIKMAN Al Neelain fast shutdown cleanup (hostapd, br0, CHRs)
+DefaultDependencies=no
+Before=shutdown.target reboot.target halt.target libvirt-guests.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash -c 'pkill -f "[d]ist/server.js" 2>/dev/null || true; pkill -x hostapd 2>/dev/null || true; ip link set br0 down 2>/dev/null || true; ip link delete br0 type bridge 2>/dev/null || true; for vm in $(virsh list --name 2>/dev/null | grep -E "^(Neelain-CHR|CHR-)"); do virsh destroy "$vm" 2>/dev/null || true; done'
+
+[Install]
+WantedBy=halt.target reboot.target shutdown.target
+EOF
+systemctl daemon-reload 2>/dev/null || true
+systemctl enable mikman-shutdown-cleanup.service 2>/dev/null || true
+
 echo "✅ Passwordless MIKMAN Control Center actions enabled for $REAL_USER!"
