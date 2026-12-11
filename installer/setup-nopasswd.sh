@@ -40,7 +40,7 @@ if [ "${1:-}" = "--check" ]; then
 fi
 SCRIPT="${1:-}"
 case "$SCRIPT" in
-  /tmp/mikman-priv/task-*.sh)
+  /tmp/mikman-priv/task-*.sh|/tmp/mikman-priv-[0-9]*/task-*.sh)
     exec /usr/bin/bash "$SCRIPT"
     ;;
   *)

@@ -58,7 +58,7 @@ fi
 echo "[4/7] Cleaning up br0 bridge & temp files..."
 ip link set br0 down 2>/dev/null || true
 ip link delete br0 type bridge 2>/dev/null || true
-rm -rf /tmp/mikman-priv /tmp/mikman-mgmt.xml /tmp/mikman-ap.xml /tmp/wifi-hotspot-br0.xml
+rm -rf /tmp/mikman-priv /tmp/mikman-priv-* /tmp/mikman-mgmt.xml /tmp/mikman-ap.xml /tmp/wifi-hotspot-br0.xml
 
 echo "[5/7] Removing passwordless sudo, polkit rules & libvirt socket tweaks..."
 rm -f /usr/local/bin/mikman-priv-run

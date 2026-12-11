@@ -89,9 +89,9 @@ def run_cmd(cmd: list[str], timeout: int = 30) -> tuple[int, str, str]:
     except Exception as e:
         return 1, "", str(e)
 
-def run_privileged_script(script_body: str, title: str = "MIKMAN Control Center") -> tuple[int, str, str]:
+def run_privileged_script(script_body: str, title: str = "MIKMAN Control Center", timeout: int = 180) -> tuple[int, str, str]:
     """Run a bash script as root (directly if root, via passwordless sudo if configured, else pkexec)."""
-    tmp_dir = Path("/tmp/mikman-priv")
+    tmp_dir = Path(f"/tmp/mikman-priv-{os.getuid()}")
     tmp_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile("w", dir=str(tmp_dir), prefix="task-", suffix=".sh", delete=False) as f:
         f.write("#!/usr/bin/env bash\nset -euo pipefail\n")
@@ -110,7 +110,7 @@ def run_privileged_script(script_body: str, title: str = "MIKMAN Control Center"
         else:
             cmd = ["sudo", "bash", script_path]
         add_log(f"Running privileged task: {title}")
-        rc, out, err = run_cmd(cmd, timeout=180)
+        rc, out, err = run_cmd(cmd, timeout=timeout)
         if out:
             for line in out.splitlines()[-12:]:
                 add_log(line, "info")
@@ -833,7 +833,7 @@ bash /tmp/mikman-update.run
 rm -f /tmp/mikman-update.run
 echo "Update complete! Reopen MIKMAN Control Center to use the latest version."
 """
-    rc, _, err = run_privileged_script(script, title="Update MIKMAN Al Neelain")
+    rc, _, err = run_privileged_script(script, title="Update MIKMAN Al Neelain", timeout=600)
     if rc == 0:
         add_log("Updated to latest release! Close and reopen Control Center.", "success")
         return {"ok": True, "msg": "Updated to latest release!"}
